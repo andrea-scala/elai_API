@@ -1,0 +1,14 @@
+#Questo file serve a far comunicare due immagini: In questo caso l'immagine creata a partire dal Dockerfile e per semplicità una immagina preesistente di mongodb
+services:
+  api:
+    build: . #Specifica che l'immagine va creata a partire dal Dockerfile che si trova nella stessa dir del compose
+    ports:
+      - "5000:5000" #Mappo la porta 5000 della macchina client con la porta 5000 del container altrimenti quest'ultima non sarebbe raggiungibile
+    environment:
+      - URI_STRING=mongodb://mongodb:27017/
+    depends_on:
+      - mongodb # Indica che questo servizio deve partire dopo mongo
+  mongodb:
+    image: mongo #Utilizza una immagine preesistente del docker hub
+    ports:
+      - "27017:27017" # mappatura necessaria come prima
